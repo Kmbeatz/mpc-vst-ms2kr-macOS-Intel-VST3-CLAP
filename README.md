@@ -7,6 +7,8 @@ Native macOS Intel (`x86_64`) VST3 & CLAP port and custom studio edition of the 
 
 
 ## Screenshots
+<img width="990" height="781" alt="grafik" src="https://github.com/user-attachments/assets/909de977-6aab-4e5d-a04b-dfa53e8d5b00" />
+<img width="992" height="400" alt="grafik" src="https://github.com/user-attachments/assets/254f2be5-0cc8-49e8-b4a6-7b0472388c75" />
 
 ![MS2000R Studio Edition Screenshot 3](docs/screenshot_3.png)
 
