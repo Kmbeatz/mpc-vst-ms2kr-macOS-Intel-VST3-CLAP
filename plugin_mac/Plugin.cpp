@@ -1231,7 +1231,7 @@ setSize(980, 740); resized(); startTimerHz(10);
         bool show = !seqPanel.isVisible(); if (show) { arpPanel.setVisible(false); browserPanel.setVisible(false); arpEditBtn.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff0f766e)); browserBtn.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff0284c7)); syncSeqPanelFromPatch(); }
         seqPanel.setVisible(show); seqPanel.toFront(true); seqEditBtn.setColour(juce::TextButton::buttonColourId, show ? juce::Colour(0xffea580c) : juce::Colour(0xff0f766e));
     }
-            bool langIsEn = false;
+        bool langIsEn = false;
     juce::String tr(const char* de, const char* en) const { return langIsEn ? juce::String(en) : juce::String(de); }
     void loadLangPref() {
         auto f = juce::File::getSpecialLocation(juce::File::userMusicDirectory).getChildFile("MS2000R/lang.txt");
@@ -1493,7 +1493,7 @@ void toggleFxOverlay() { if (compactPresetMode) setCompactPresetMode(false);
         for (int b = 0; b < 8; ++b) bkMenu.addItem(400 + b, "Bank " + juce::String::charToString("ABCDEFGH"[b]), true, curBk == b);
 
         m.addSectionHeader("MS2000R STUDIO MENU");
-                juce::PopupMenu langMenu;
+        juce::PopupMenu langMenu;
         langMenu.addItem(750, "Deutsch (Standard)", true, !langIsEn);
         langMenu.addItem(751, "English", true, langIsEn);
         m.addSubMenu(tr("Sprache / Language", "Language / Sprache"), langMenu);
