@@ -1509,7 +1509,7 @@ void toggleFxOverlay() { if (compactPresetMode) setCompactPresetMode(false);
         m.addSubMenu("Mono Legato & Glide (Sylenth1)", legMenu);
         m.addItem(620, "PANIC: All Notes & FX Off (!)");
         m.addSeparator();
-        m.addItem(506, "ROM-Ordner auswaehlen...");
+        
         m.addItem(508, "User-Baenke im Finder oeffnen");
         m.addItem(509, "ROM-Ordner im Finder oeffnen");
         m.addSeparator();

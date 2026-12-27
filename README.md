@@ -5,6 +5,19 @@ Native macOS Intel (`x86_64`) VST3 & CLAP port and custom studio edition of the 
 - **Original Emulator Core & Base Project:** `sd88me` (`mpc-vst-ms2kr`)
 - **macOS Port & Custom Studio Mods:** **KMBeatz 61**
 
+
+## Screenshots
+
+![MS2000R Studio Edition Screenshot 1](docs/screenshot_1.png)
+
+![MS2000R Studio Edition Screenshot 2](docs/screenshot_2.png)
+
+![MS2000R Studio Edition Screenshot 3](docs/screenshot_3.png)
+
+![MS2000R Studio Edition Screenshot 4](docs/screenshot_4.png)
+
+![MS2000R Studio Edition Screenshot 5](docs/screenshot_5.png)
+
 ---
 
 ## Included Custom Studio Features
