@@ -1231,7 +1231,30 @@ setSize(980, 740); resized(); startTimerHz(10);
         bool show = !seqPanel.isVisible(); if (show) { arpPanel.setVisible(false); browserPanel.setVisible(false); arpEditBtn.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff0f766e)); browserBtn.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff0284c7)); syncSeqPanelFromPatch(); }
         seqPanel.setVisible(show); seqPanel.toFront(true); seqEditBtn.setColour(juce::TextButton::buttonColourId, show ? juce::Colour(0xffea580c) : juce::Colour(0xff0f766e));
     }
-        void setCompactPresetMode(bool compact) {
+            bool langIsEn = false;
+    juce::String tr(const char* de, const char* en) const { return langIsEn ? juce::String(en) : juce::String(de); }
+    void loadLangPref() {
+        auto f = juce::File::getSpecialLocation(juce::File::userMusicDirectory).getChildFile("MS2000R/lang.txt");
+        if (f.existsAsFile()) langIsEn = (f.loadFileAsString().trim() == "EN");
+    }
+    void setLangPref(bool en) {
+        langIsEn = en;
+        auto f = juce::File::getSpecialLocation(juce::File::userMusicDirectory).getChildFile("MS2000R/lang.txt");
+        f.getParentDirectory().createDirectory();
+        f.replaceWithText(en ? "EN" : "DE");
+        refreshAllTooltips();
+    }
+    void refreshAllTooltips() {
+        compactToggleBtn.setTooltip(tr("Kompakt-Modus ein-/ausklappen (Nur Preset- & Bank-Leiste)", "Toggle Compact Mode (Preset & Bank Strip Only)"));
+        panicBtn.setTooltip(tr("PANIC: Alle Noten & FX-Fahnen sofort stoppen (NI Style)", "PANIC: Stop all notes & clear FX tails immediately (NI Style)"));
+        fxLockBtn.setTooltip(tr("FX-Einstellungen beim Preset-Wechsel einfrieren (Omnisphere Style)", "Freeze FX settings across preset changes (Omnisphere Style)"));
+        arpLockToggle.setTooltip(tr("Arpeggiator beim Preset-Wechsel eingefroren halten", "Keep Arpeggiator frozen across preset changes"));
+        macroBuildSlider.setTooltip(tr("Steuert Cutoff + Tape Drive + Unison Fatness gleichzeitig", "Controls Cutoff + Tape Drive + Unison Fatness simultaneously"));
+        macroSpaceSlider.setTooltip(tr("Steuert Hall Reverb + Sync Delay + Stereo Wide gleichzeitig", "Controls Hall Reverb + Sync Delay + Stereo Wide simultaneously"));
+        brSaveBankBtn.setTooltip(tr("Komplette aktuelle 128-Patch-Bank als .syx in UserBanks speichern", "Save full 128-patch bank as .syx in UserBanks"));
+        brDelBankBtn.setTooltip(tr("Aktuell gewaehlte User-Soundbank aus UserBanks loeschen", "Delete currently selected User Soundbank"));
+    }
+    void setCompactPresetMode(bool compact) {
         compactPresetMode = compact;
         int curW = getWidth() > 200 ? getWidth() : 980;
         float sc = (float)curW / 980.0f;
@@ -1470,48 +1493,53 @@ void toggleFxOverlay() { if (compactPresetMode) setCompactPresetMode(false);
         for (int b = 0; b < 8; ++b) bkMenu.addItem(400 + b, "Bank " + juce::String::charToString("ABCDEFGH"[b]), true, curBk == b);
 
         m.addSectionHeader("MS2000R STUDIO MENU");
-        m.addSubMenu("Theme / Farb-Design", thMenu);
-        m.addSubMenu("Fenstergroesse / Zoom", zmMenu);
-        m.addSubMenu("Bank Auswahl (A - H)", bkMenu);
-        m.addSubMenu("CPU-Leistungsmodus", cpuMenu);
+                juce::PopupMenu langMenu;
+        langMenu.addItem(750, "Deutsch (Standard)", true, !langIsEn);
+        langMenu.addItem(751, "English", true, langIsEn);
+        m.addSubMenu(tr("Sprache / Language", "Language / Sprache"), langMenu);
         m.addSeparator();
-        m.addItem(501, "Patch Browser oeffnen");
-        m.addItem(502, "FX Rack (8 Effekte) oeffnen");
-        m.addItem(503, "Arpeggiator Editor oeffnen");
-        m.addItem(504, "Mod-Sequencer Editor oeffnen");
-        m.addItem(515, "Kompakt-Modus (Nur Preset-Leiste / Regler ausblenden)", true, compactPresetMode);
-        m.addItem(505, "3D-Klaviatur ein-/ausklappen", true, midiKeyboard.isVisible());
+        m.addSubMenu(tr("Theme / Farb-Design", "Theme / Color Design"), thMenu);
+        m.addSubMenu(tr("Fenstergroesse / Zoom", "Window Size / Zoom"), zmMenu);
+        m.addSubMenu(tr("Bank Auswahl (A - H)", "Bank Select (A - H)"), bkMenu);
+        m.addSubMenu(tr("CPU-Leistungsmodus", "CPU Performance Mode"), cpuMenu);
         m.addSeparator();
-        m.addItem(512, "Aktuellen Sound zu Favoriten hinzu/entfernen", true, favSet.count(proc.getCurrentProgram()) > 0);
-        m.addItem(701, "Undo Sound Change (Zurueck)", !proc.undoStack.empty());
-        m.addItem(702, "Redo Sound Change (Vorwaerts)", !proc.redoStack.empty());
-        m.addItem(703, "LOCK FX bei Preset-Wechsel", true, proc.lockFxOnPresetChange.load());
-        m.addItem(704, "LOCK ARP bei Preset-Wechsel", true, proc.lockArpOnPresetChange.load());
+        m.addItem(501, tr("Patch Browser oeffnen", "Open Patch Browser"));
+        m.addItem(502, tr("FX Rack (9 Effekte) oeffnen", "Open FX Rack (9 Effects)"));
+        m.addItem(503, tr("Arpeggiator Editor oeffnen", "Open Arpeggiator Editor"));
+        m.addItem(504, tr("Mod-Sequencer Editor oeffnen", "Open Mod-Sequencer Editor"));
+        m.addItem(515, tr("Kompakt-Modus (Nur Preset-Leiste / Regler ausblenden)", "Compact Mode (Preset & Bank Strip Only)"), true, compactPresetMode);
+        m.addItem(505, tr("3D-Klaviatur ein-/ausklappen", "Toggle 3D Performance Keyboard"), true, midiKeyboard.isVisible());
         m.addSeparator();
-        m.addItem(510, "INIT PATCH (Sauberer Startsound)");
-        m.addItem(511, "Sound in UserBanks speichern");
-        m.addItem(513, proc.wavRecording.load() ? "WAV-Aufnahme STOPPEN & speichern" : "WAV-Aufnahme STARTEN (REC)");
+        m.addItem(512, tr("Aktuellen Sound zu Favoriten hinzu/entfernen", "Toggle Favorite on Current Patch"), true, favSet.count(proc.getCurrentProgram()) > 0);
+        m.addItem(701, tr("Undo Sound Change (Zurueck)", "Undo Sound Change"), !proc.undoStack.empty());
+        m.addItem(702, tr("Redo Sound Change (Vorwaerts)", "Redo Sound Change"), !proc.redoStack.empty());
+        m.addItem(703, tr("LOCK FX bei Preset-Wechsel", "LOCK FX on Preset Change"), true, proc.lockFxOnPresetChange.load());
+        m.addItem(704, tr("LOCK ARP bei Preset-Wechsel", "LOCK ARP on Preset Change"), true, proc.lockArpOnPresetChange.load());
+        m.addSeparator();
+        m.addItem(510, tr("INIT PATCH (Sauberer Startsound)", "INIT PATCH (Clean Saw Start)"));
+        m.addItem(511, tr("Sound in UserBanks speichern", "Save Patch to UserBanks..."));
+        m.addItem(513, proc.wavRecording.load() ? tr("WAV-Aufnahme STOPPEN & speichern", "STOP WAV Recording & Save") : tr("WAV-Aufnahme STARTEN (REC)", "START WAV Recording (REC)"));
         m.addSeparator();
         juce::PopupMenu velMenu, legMenu;
         int curV = proc.velCurveMode.load();
         velMenu.addItem(600, "Velocity: LINEAR (Standard)", true, curV == 0);
-        velMenu.addItem(601, "Velocity: SOFT (Weiche Pads)", true, curV == 1);
-        velMenu.addItem(602, "Velocity: HARD (Dynamisch)", true, curV == 2);
+        velMenu.addItem(601, tr("Velocity: SOFT (Weiche Pads)", "Velocity: SOFT (Gentle Pads)"), true, curV == 1);
+        velMenu.addItem(602, tr("Velocity: HARD (Dynamisch)", "Velocity: HARD (Dynamic)"), true, curV == 2);
         velMenu.addItem(603, "Velocity: FIXED 127 (Max Punch)", true, curV == 3);
         bool curL = proc.monoLegatoMode.load(); int curG = proc.glideTimeMs.load();
-        legMenu.addItem(610, "Mono Legato aktivieren (Sylenth1 Style)", true, curL);
+        legMenu.addItem(610, tr("Mono Legato aktivieren (Sylenth1 Style)", "Enable Mono Legato (Sylenth1 Style)"), true, curL);
         legMenu.addSeparator();
-        legMenu.addItem(611, "Glide Zeit: 40 ms (Fast)", true, curG == 40);
-        legMenu.addItem(612, "Glide Zeit: 85 ms (Lead)", true, curG == 85);
-        legMenu.addItem(613, "Glide Zeit: 160 ms (303 Slide)", true, curG == 160);
-        legMenu.addItem(614, "Glide Zeit: 320 ms (Slow)", true, curG == 320);
-        m.addSubMenu("Velocity Kurve (NI Style)", velMenu);
+        legMenu.addItem(611, tr("Glide Zeit: 40 ms (Fast)", "Glide Time: 40 ms (Fast)"), true, curG == 40);
+        legMenu.addItem(612, tr("Glide Zeit: 85 ms (Lead)", "Glide Time: 85 ms (Lead)"), true, curG == 85);
+        legMenu.addItem(613, tr("Glide Zeit: 160 ms (303 Slide)", "Glide Time: 160 ms (303 Slide)"), true, curG == 160);
+        legMenu.addItem(614, tr("Glide Zeit: 320 ms (Slow)", "Glide Time: 320 ms (Slow)"), true, curG == 320);
+        m.addSubMenu(tr("Velocity Kurve (NI Style)", "Velocity Curve (NI Style)"), velMenu);
         m.addSubMenu("Mono Legato & Glide (Sylenth1)", legMenu);
         m.addItem(620, "PANIC: All Notes & FX Off (!)");
         m.addSeparator();
         
-        m.addItem(508, "User-Baenke im Finder oeffnen");
-        m.addItem(509, "ROM-Ordner im Finder oeffnen");
+        m.addItem(508, tr("User-Baenke im Finder oeffnen", "Open UserBanks Folder in Finder"));
+        m.addItem(509, tr("ROM-Ordner im Finder oeffnen", "Open ROM Folder in Finder"));
         m.addSeparator();
         m.addItem(507, "About / Plugin Info (KMBeatz 61)...");
 
@@ -1537,6 +1565,8 @@ void toggleFxOverlay() { if (compactPresetMode) setCompactPresetMode(false);
             else if (res >= 611 && res <= 614) { int ms = (res == 611 ? 40 : (res == 612 ? 85 : (res == 613 ? 160 : 320))); proc.glideTimeMs.store(ms); proc.monoLegatoMode.store(true); proc.statusMsg = "GLIDE: " + juce::String(ms) + " MS"; }
             else if (res == 620) proc.triggerPanic();
             else if (res == 506) romsBtn.triggerClick();
+            else if (res == 750) { setLangPref(false); proc.statusMsg = "SPRACHE: DEUTSCH"; }
+            else if (res == 751) { setLangPref(true); proc.statusMsg = "LANGUAGE: ENGLISH"; }
             else if (res == 701) proc.performUndo();
             else if (res == 702) proc.performRedo();
             else if (res == 703) { fxLockBtn.triggerClick(); }
