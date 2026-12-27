@@ -1,0 +1,30 @@
+[
+  {
+    "version": "0.2.0",
+    "device": "MPC Live III (Gen2)",
+    "firmware": "MPC OS 3.10.1",
+    "date": "2026-11-17",
+    "note": "Installed from the release zip's own install.sh over an earlier install (ROMs and favourites kept): loads from External Plugins, all six pages draw, the LCD shows the firmware's program and the status line, BANKS tiles light with their names, a saved favourite appears in the PRESET list. Not tried on the device: playing and editing every control, a 0.1.0 project (tested offline with a real 0.1.0 chunk), save and reload, a heavy chord."
+  },
+  {
+    "version": "0.2.1",
+    "device": "MPC Live III (Gen2)",
+    "firmware": "MPC OS 3.10.1",
+    "date": "2026-11-18",
+    "note": "Upgraded from 0.2.0 by the OpenMPC Plugin Manager (local zip, installed into /nvme/VST2 Plugins): favourites.dat and the ROMs kept byte-identical. The Plugin Manager serves the new ROM step (flash.bin 1 MB, boot-362.bin / boot-362.ms2000.bin 768 bytes); its page check accepts the real dumps and a flash.bin upload through the device's web server was written correctly. Loads, boots (MIDI ch 1), 0 dropouts on cores 4/6, all six pages draw. README backup and restore over SSH tried. Not tried: project save and reload."
+  },
+  {
+    "version": "0.2.2",
+    "device": "MPC Live III (Gen2)",
+    "firmware": "MPC OS 3.10.1",
+    "date": "2026-12-20",
+    "note": "Icon-only release (Sounds mode tile and Track Edit icon): same plugin files as 0.2.1, tested on this device on 2026-11-18."
+  },
+  {
+    "version": "0.2.3",
+    "device": "MPC Live III (Gen2)",
+    "firmware": "MPC OS (az0x 5.0.18)",
+    "date": "2026-12-26",
+    "note": "The release's ms2kr.so (byte-identical), swapped into an installed 0.2.2: boots, 12 program steps, held chords, meters move. Loading it takes about 250 MB of RAM. Dropouts still occur on fast program changes and while screens load (0.2.2 logs them too; not compared like for like). Offline: a 14 s render with 11 program changes is bit-identical to 0.2.2's engine. Not tried: the release zips on a device, project save and reload."
+  }
+]
