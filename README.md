@@ -2,7 +2,7 @@
 
 Native macOS Intel (`x86_64`) VST3 & CLAP port and custom studio edition of the cycle-accurate KORG MS2000R hardware synthesizer emulation.
 
-- **Original Emulator Core & Base Project:** `sd88me` (`mpc-vst-ms2kr`)
+- **Original Emulator Core & Base Project:** `Tuth MS2000R & sd88me` (`mpc-vst-ms2kr`)
 - **macOS Port & Custom Studio Mods:** **KMBeatz 61**
 
 
@@ -71,4 +71,4 @@ cmake --build build_mac.nosync --config Release
 ## Legal & Trademark Disclaimer
 - **Trademarks:** *KORG* and *MS2000R* are registered trademarks of KORG Inc. This project is an independent, non-commercial open-source emulation and is neither affiliated with nor endorsed by KORG Inc.
 - **No Firmware Included:** This repository and its binary releases do **not** contain any copyrighted KORG firmware or ROM files (`flash.bin`, `boot-362.bin`). Users must supply legally obtained ROM dumps from their own hardware.
-- **Third-Party Credits & License:** Licensed under **GPL-3.0**. Built upon the original `mpc-vst-ms2kr` project by `sd88me`, the Motorola DSP56300 emulator (`dsp56300`), JUCE, and `clap-juce-extensions`.
+- **Third-Party Credits & License:** Licensed under **GPL-3.0**. Built upon the original `mpc-vst-ms2kr` project by `sd88me` and Tuth MS2000R Project, the Motorola DSP56300 emulator (`dsp56300`), JUCE, and `clap-juce-extensions`.
