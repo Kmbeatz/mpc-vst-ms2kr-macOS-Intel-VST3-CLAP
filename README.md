@@ -45,3 +45,19 @@ Native macOS Intel (`x86_64`) VST3 & CLAP port and custom studio edition of the 
    xattr -cr ~/Library/Audio/Plug-Ins/VST3/MS2000R.vst3 ~/Library/Audio/Plug-Ins/CLAP/MS2000R.clap
    ```
 3. Open the plugin in your DAW, click **`ROM`**, and select the folder containing your KORG MS2000R ROM files (`flash.bin` and `boot-362.bin`).
+
+---
+
+## Build from Source (macOS Intel)
+Requires CMake, Ninja, Xcode Command Line Tools, and local copies of JUCE and `clap-juce-extensions`:
+```bash
+cmake -B build_mac.nosync -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build_mac.nosync --config Release
+```
+
+---
+
+## Legal & Trademark Disclaimer
+- **Trademarks:** *KORG* and *MS2000R* are registered trademarks of KORG Inc. This project is an independent, non-commercial open-source emulation and is neither affiliated with nor endorsed by KORG Inc.
+- **No Firmware Included:** This repository and its binary releases do **not** contain any copyrighted KORG firmware or ROM files (`flash.bin`, `boot-362.bin`). Users must supply legally obtained ROM dumps from their own hardware.
+- **Third-Party Credits & License:** Licensed under **GPL-3.0**. Built upon the original `mpc-vst-ms2kr` project by `sd88me`, the Motorola DSP56300 emulator (`dsp56300`), JUCE, and `clap-juce-extensions`.
